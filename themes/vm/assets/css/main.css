@@ -148,6 +148,55 @@
     time { flex: none; inline-size: 6.5rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   }
 
+  /* Contact: the link covers its whole row */
+  .contacts {
+    margin-block: 2rem 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    list-style: none;
+    overflow: clip;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      position: relative;
+      margin: 0;
+      padding: 1rem 1.25rem;
+
+      @media (width <= 30rem) { gap: 0.8rem; padding-inline: 0.9rem; }
+
+      & + & { border-block-start: 1px solid var(--line); }
+
+      &:has(a:hover) {
+        background: var(--code-bg);
+
+        svg { color: var(--accent); }
+      }
+
+      &:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+    }
+
+    svg { flex: none; inline-size: 1.4rem; block-size: 1.4rem; color: var(--muted); transition: color 0.15s; }
+    b { display: block; color: var(--text); font-weight: 600; }
+
+    a {
+      color: var(--muted);
+      text-decoration: none;
+
+      &::after { content: ""; position: absolute; inset: 0; }
+      &:focus-visible { outline: none; }
+    }
+
+    .copy {
+      position: relative;
+      margin-inline-start: auto;
+
+      @media (width < 22rem) { display: none; }
+    }
+  }
+
   /* Post */
   .anchor {
     margin-inline-start: 0.4rem;
@@ -167,12 +216,7 @@
     ul { margin-block: 0.3rem; }
   }
 
-  .highlight { position: relative; }
-
   .copy {
-    position: absolute;
-    inset-block-start: 0.4rem;
-    inset-inline-end: 0.4rem;
     padding: 0.3rem 0.6rem;
     border: 1px solid var(--line);
     border-radius: 4px;
@@ -183,12 +227,24 @@
     cursor: pointer;
 
     &:hover { color: var(--text); }
+  }
 
-    @media (hover: hover) {
-      opacity: 0;
+  .highlight {
+    position: relative;
 
-      .highlight:hover &, &:focus-visible { opacity: 1; }
+    .copy {
+      position: absolute;
+      inset-block-start: 0.4rem;
+      inset-inline-end: 0.4rem;
+
+      @media (hover: hover) {
+        opacity: 0;
+
+        &:focus-visible { opacity: 1; }
+      }
     }
+
+    &:hover .copy { opacity: 1; }
   }
 
   .post-nav {

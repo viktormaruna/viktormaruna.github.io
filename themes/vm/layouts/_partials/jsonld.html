@@ -48,7 +48,7 @@
       (dict "@type" "ListItem" "position" 2 "name" $page.Title))) -}}
 {{- else -}}
   {{- $graph = slice (dict
-    "@type" (cond $page.IsPage "WebPage" "CollectionPage")
+    "@type" (cond (eq $page.Layout "contact") "ContactPage" (cond $page.IsPage "WebPage" "CollectionPage"))
     "url" $page.Permalink
     "name" $page.Title
     "description" .description
