@@ -1,7 +1,7 @@
 {{- /* Images next to a post (page bundle) or in assets/ get resized WebP versions. */ -}}
 {{- $src := .Destination | safeURL -}}
 {{- $img := or (.PageInner.Resources.Get .Destination) (resources.Get .Destination) -}}
-{{- $loading := cond (eq .Ordinal 0) "eager" "lazy" -}}
+{{- $priority := cond (eq .Ordinal 0) `fetchpriority="high"` `loading="lazy"` -}}
 {{- if and $img (in (slice "jpeg" "png" "webp") $img.MediaType.SubType) -}}
   {{- $max := math.Min $img.Width 1106 | int -}}
   {{- $large := $img.Resize (printf "%dx webp" $max) -}}
@@ -11,8 +11,8 @@
       {{- $srcset = $srcset | append (printf "%s %dw" ($img.Resize (printf "%dx webp" .)).RelPermalink .) -}}
     {{- end -}}
   {{- end -}}
-<img src="{{ $large.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 590px) 553px, calc(100vw - 35px)" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async">
+<img src="{{ $large.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 590px) 553px, calc(100vw - 35px)" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} {{ $priority | safeHTMLAttr }} decoding="async">
 {{- else -}}
   {{- with $img }}{{ $src = .RelPermalink }}{{ end -}}
-<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async">
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} {{ $priority | safeHTMLAttr }} decoding="async">
 {{- end -}}
