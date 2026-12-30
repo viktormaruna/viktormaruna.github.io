@@ -4,13 +4,11 @@
 <ul class="contacts">
   {{- with .Params.email }}
   <li>
-    {{ (resources.Get "icons/email.svg").Content | safeHTML }}
     <div><b>Email</b> <span data-email>{{ index . 0 }} (at) {{ index . 1 }}</span></div>
   </li>
   {{- end }}
   {{- range .Params.links }}
   <li>
-    {{ (resources.Get (printf "icons/%s.svg" .icon)).Content | safeHTML }}
     <a href="{{ .url }}" rel="me"><b>{{ .name }}</b> <span>{{ .text }}</span></a>
   </li>
   {{- end }}
