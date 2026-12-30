@@ -43,7 +43,7 @@ capitalizeListTitles = false # show tags as written
   weight = 30
 
 [params]
-  description = 'Cloud Solution Architect & Data Engineer in Slovakia. I design data platforms, cloud architecture on Azure and generative AI solutions.'
+  description = 'Cloud Solution Architect & Data Engineer in Slovakia. I design and build data platforms on Azure, and work with generative AI.'
   image = '/avatar.jpg'
 
   [params.author]
