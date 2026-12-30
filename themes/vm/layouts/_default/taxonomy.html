@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <p class="page-title">#{{ .Title | lower }}</p>
+  <ul class="post-list">
+    {{ range .Pages }}
+    {{ partial "post-list-item.html" . }}
+    {{ end }}
+  </ul>
+{{ end }}

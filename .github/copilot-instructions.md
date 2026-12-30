@@ -1,100 +1,107 @@
-# GitHub Copilot Instructions for viktormaruna.github.io
+# Copilot Instructions — dev.viktormaruna.com
 
-## Project Overview
+Personal tech blog by Viktor Maruna. Hugo static site deployed to GitHub Pages at `dev.viktormaruna.com`.
 
-This is a personal portfolio website hosted on GitHub Pages. It's a simple, static website showcasing Viktor Maruna's professional profile as a Cloud Solution Architect & Data Engineer focusing on Data & AI.
+## Build & Serve
 
-## Technology Stack
+Hugo is installed locally at `~/bin/hugo` (not on system PATH by default — `~/bin` is added via `~/.bashrc`).
 
-- **Platform**: GitHub Pages with Jekyll (minimal configuration)
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript
-- **Build**: No build process required - static files are served directly
-- **Deployment**: Automatic deployment via GitHub Pages on push to main branch
+```bash
+# Build to public/
+~/bin/hugo
 
-## Project Structure
+# Local dev server (live reload)
+~/bin/hugo server --bind 0.0.0.0 --port 1313
 
-```
-.
-├── index.html           # Main landing page
-├── stylesheet.css       # Main stylesheet
-├── reset.css           # CSS reset
-├── _config.yml         # Jekyll configuration
-├── favicon.svg         # Favicon and related files
-├── .well-known/        # For domain verification
-└── autodiscover/       # Email autodiscover configuration
+# Build with drafts
+~/bin/hugo -D
+
+# Build for production (minified, used by CI)
+~/bin/hugo --gc --minify --baseURL "https://dev.viktormaruna.com/"
 ```
 
-## Development Guidelines
+> GitHub Actions CI uses Hugo extended v0.164.0 (see `HUGO_VERSION` in `.github/workflows/hugo.yml`). Keep your local binary on the same version.
 
-### HTML
+## Architecture
 
-- Use semantic HTML5 elements
-- Maintain accessibility standards (ARIA labels, alt text, proper heading hierarchy)
-- Include comprehensive meta tags for SEO and social media (Open Graph, Twitter Cards)
-- Use JSON-LD structured data for rich search results
-- Keep the design minimal and responsive
+```
+hugo.toml              # Site config — outputs, taxonomies, giscus params, RSS
+layouts/               # Project-root overrides (takes priority over theme)
+  index.json           # Search index template (JSON output for home page)
+themes/vm/
+  layouts/
+    _default/
+      baseof.html      # Master template — ALL CSS, JS, nav, footer live here (~1000 lines)
+      single.html      # Individual post pages
+      list.html        # Post listing pages
+    index.html         # Home page template
+    partials/
+      comments.html        # Giscus integration
+      post-list-item.html  # Shared post list entry (home, list, tag pages)
+content/
+  posts/               # Blog articles (Markdown)
+static/
+  fonts/               # Self-hosted Inter + JetBrains Mono (variable woff2)
+  robots.txt
+```
 
-### CSS
+**Everything visual is in `baseof.html`** — there are no external CSS files. The entire design system (tokens, nav, dark mode, search, typography, responsive breakpoints) lives as an inline `<style>` block in that single file.
 
-- Use modern CSS with fallbacks for older browsers
-- Mobile-first responsive design
-- Use CSS custom properties (variables) when appropriate
-- Maintain consistency with existing design system (from index.html inline styles):
-  - Font: System font stack (-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif)
-  - Colors: #333 (text), #666 (secondary text), #888 (labels), #fafafa (background), #fff (cards)
-  - Spacing: rem-based units
-- Note: stylesheet.css uses older styles (Trebuchet MS, #8e8e8e) for legacy pages
+## Key Conventions
 
-### JavaScript
+### Hugo v0.157 template naming
+Output format templates must use the format's media type extension, **not** `.html`:
+- ✅ `layouts/index.json` — works in v0.157
+- ❌ `layouts/index.json.html` — silently ignored in v0.157 (no warning about the file being wrong, just "no layout found")
 
-- Use vanilla JavaScript (no frameworks)
-- Keep scripts minimal and performance-focused
-- Use modern ES6+ syntax where supported
-- Implement progressive enhancement
+Place non-HTML output format templates in the project-root `layouts/` (not the theme), as v0.157 has inconsistent theme lookup for these files.
 
-## Code Style
+### Dark mode
+Driven entirely by a `data-theme` attribute on `<html>`:
+```js
+document.documentElement.setAttribute('data-theme', 'dark'); // or 'light'
+```
+CSS uses `:root` for light and `[data-theme="dark"]` for dark overrides. **Never toggle a CSS class** — only the attribute. An anti-FOUC inline script in `<head>` reads `localStorage` before the stylesheet renders.
 
-- Use 4-space indentation for HTML
-- Use lowercase with hyphens for CSS class names (BEM-like approach)
-- Keep files focused and organized
-- Comment complex logic or non-obvious implementations
+### CSS design tokens
+All colours and fonts use CSS variables defined in `:root`:
 
-## Testing & Validation
+| Token | Purpose |
+|---|---|
+| `--bg` / `--fg` | Page background / foreground text |
+| `--muted` / `--faint` | Secondary text / disabled/placeholder |
+| `--accent` / `--accent-h` | Brand colour (teal) / hover state |
+| `--border` / `--code-bg` | Dividers / inline code background |
+| `--nav-bg` | Slightly tinted navbar background |
+| `--selection` | Text selection highlight |
 
-- Validate HTML using W3C validator
-- Test responsive design on multiple screen sizes (desktop, tablet, mobile)
-- Check cross-browser compatibility (Chrome, Firefox, Safari, Edge)
-- Verify all external links are working
-- Test accessibility with screen readers and keyboard navigation
+Light: white (`#ffffff` bg, `#e11d48` rose accent). Dark: near-black (`#0a0a0a` bg, `#fb7185` accent).
 
-## Deployment
+### Search
+Client-side full-text search:
+- Index generated at `/index.json` via `layouts/index.json` (project root)
+- Home page outputs: `["HTML", "RSS", "JSON"]` in `hugo.toml`
+- JS fetches `/index.json` on first open of the search dropdown, then filters in memory
+- Highlights matches with `<mark>` tags styled via `--selection`
 
-- Changes to the main branch are automatically deployed via GitHub Pages
-- No build step required
-- DNS is configured via CNAME file
-- Site is served over HTTPS
+### RSS feed
+Served at `/feed.xml` (not `/rss.xml`) — configured with `baseName = "feed"` under `[outputFormats.RSS]` in `hugo.toml`.
 
-## What NOT to Change
+### Post front matter
+Posts use YAML front matter (the `tags` taxonomy is the only one configured — no categories):
+```yaml
+---
+title: "Post Title"
+date: 2025-01-15T10:00:00Z
+draft: false
+description: "Short description for SEO and Open Graph (~160 chars)"
+tags: ["cloud", "data"]
+---
+```
+Use `hugo new posts/my-post.md` to scaffold from the archetype (auto-generates title from filename, sets `draft = true`).
 
-- Do not modify the CNAME file unless explicitly changing the domain
-- Do not remove the `.well-known` directory (required for domain verification)
-- Preserve existing meta tags and SEO optimizations
-- Keep the minimal design philosophy
+### Giscus comments
+Configured under `[params.giscus]` in `hugo.toml`. The `comments.html` partial syncs the Giscus iframe theme whenever the user toggles dark/light mode via `postMessage`.
 
-## Best Practices
-
-- Always test changes locally before committing
-- Keep the site lightweight and fast-loading
-- Maintain backward compatibility
-- Follow web accessibility guidelines (WCAG 2.1)
-- Optimize images and assets for web delivery
-- Use semantic, meaningful commit messages
-
-## Contact & Links
-
-The site includes contact methods and external links that should remain functional:
-- Email (obfuscated for spam prevention)
-- LinkedIn
-- GitHub
-- Signal
-- Dev Blog
+### Deployment
+Push to `main` triggers `.github/workflows/hugo.yml` → builds with `--gc --minify` → deploys to GitHub Pages. The CNAME file sets the custom domain (`dev.viktormaruna.com`).

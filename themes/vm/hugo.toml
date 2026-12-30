@@ -1,0 +1,7 @@
+baseURL = 'https://dev.viktormaruna.com/'
+title = 'Dev - Viktor Maruna'
+
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = "0.116.0"
