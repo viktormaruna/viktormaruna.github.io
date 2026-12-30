@@ -35,6 +35,8 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed_urls: ${{ steps.changed.outputs.urls }}
     env:
       HUGO_VERSION: 0.173.2
       # From hugo_${HUGO_VERSION}_checksums.txt on the release page
@@ -82,20 +84,21 @@ jobs:
       - name: Validate generated outputs
         run: |
           python3 - <<'EOF'
-          import json, re
+          import glob, json, re
           import xml.dom.minidom as md
           md.parse('public/feed.xml')
           md.parse('public/sitemap.xml')
-          html = open('public/index.html').read()
-          for m in re.findall(r'<script type=["\']?application/ld\+json["\']?>(.*?)</script>', html, re.S):
-              json.loads(m)
+          for page in glob.glob('public/**/*.html', recursive=True):
+              html = open(page, encoding='utf-8').read()
+              for m in re.findall(r'<script type=["\']?application/ld\+json["\']?>(.*?)</script>', html, re.S):
+                  json.loads(m)
           print('feed.xml, sitemap.xml, JSON-LD: all valid')
           EOF
       - name: Check that root files are published unchanged
         run: |
           diff -r .well-known public/.well-known
           diff -r autodiscover public/autodiscover
-          for f in CNAME favicon.svg llms.txt robots.txt site.webmanifest; do
+          for f in CNAME favicon.svg robots.txt site.webmanifest; do
             cmp "$f" "public/$f"
           done
       - name: Check internal links
@@ -108,6 +111,22 @@ jobs:
           tar -xf /tmp/htmltest.tar.gz -C /tmp
           chmod +x /tmp/htmltest
           /tmp/htmltest --conf .htmltest.yml
+      - name: List changed pages for IndexNow
+        id: changed
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || exit 0
+          git diff --name-only --diff-filter=d "$BEFORE" HEAD -- content > /tmp/changed.txt
+          hugo list published > /tmp/pages.csv
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import csv, json
+          changed = set(open('/tmp/changed.txt').read().splitlines())
+          urls = [p['permalink'] for p in csv.DictReader(open('/tmp/pages.csv')) if p['path'] in changed]
+          if urls:
+              print('urls=' + json.dumps(urls))
+          EOF
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -130,3 +149,21 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Tells Bing and other IndexNow search engines about changed pages
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.changed_urls != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    continue-on-error: true
+    steps:
+      - name: Submit changed URLs
+        env:
+          URLS: ${{ needs.build.outputs.changed_urls }}
+          KEY: 61990dd9ec82a77549968d03f6613921 # public, must match static/<key>.txt
+        run: |
+          jq -n --argjson urls "$URLS" --arg key "$KEY" \
+            '{host: "viktormaruna.com", key: $key, urlList: $urls}' |
+            curl -sS --fail-with-body -X POST https://api.indexnow.org/indexnow \
+              -H 'Content-Type: application/json; charset=utf-8' --data @-

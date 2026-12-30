@@ -1,24 +1,57 @@
 {{- $a := site.Params.author -}}
-{{- $person := dict "@type" "Person" "name" $a.name "url" site.Home.Permalink -}}
-{{- $ld := dict "@context" "https://schema.org" "url" .page.Permalink "description" .description -}}
-{{- if .page.IsHome -}}
-  {{- $ld = merge $ld $person (dict
-    "jobTitle" $a.jobTitle
-    "image" .image
-    "sameAs" $a.sameAs
-    "address" (dict "@type" "PostalAddress" "addressCountry" "SK")
-    "knowsAbout" (slice "Data Engineering" "Data Platforms" "Cloud Architecture" "Microsoft Azure" "Artificial Intelligence" "Generative AI" "Large Language Models" "Machine Learning")
-    "knowsLanguage" (slice "English" "Slovak")) -}}
+{{- $page := .page -}}
+{{- $home := site.Home.Permalink -}}
+{{- $iso := "2006-01-02T15:04:05Z07:00" -}}
+{{- $personID := printf "%s#person" $home -}}
+{{- $siteID := printf "%s#website" $home -}}
+{{- $author := dict "@type" "Person" "@id" $personID "name" $a.name "url" $home -}}
+{{- $person := merge $author (dict
+  "jobTitle" $a.jobTitle
+  "worksFor" (dict "@type" "Organization" "name" "Adastra" "url" "https://adastracorp.com/")
+  "image" (site.Params.image | absURL)
+  "sameAs" $a.sameAs
+  "address" (dict "@type" "PostalAddress" "addressCountry" "SK")
+  "knowsAbout" (slice "Data Engineering" "Data Platforms" "Cloud Architecture" "Microsoft Azure" "Microsoft Fabric" "Azure Databricks" "Generative AI" "Large Language Models" "Machine Learning")
+  "knowsLanguage" (slice "en" "sk")) -}}
+{{- $graph := slice -}}
+{{- if $page.IsHome -}}
+  {{- $graph = slice
+    (dict "@type" "WebSite" "@id" $siteID "url" $home "name" site.Title "description" .description "inLanguage" site.Language.Locale "publisher" (dict "@id" $personID))
+    $person -}}
+{{- else if eq $page.Path "/about" -}}
+  {{- $graph = slice (dict
+    "@type" "ProfilePage"
+    "url" $page.Permalink
+    "name" $page.Title
+    "description" .description
+    "dateModified" ($page.Lastmod.Format $iso)
+    "isPartOf" (dict "@id" $siteID)
+    "mainEntity" $person) -}}
 {{- else if .isPost -}}
-  {{- $ld = merge $ld (dict
+  {{- $post := dict
     "@type" "BlogPosting"
-    "headline" .page.Title
-    "image" .image
-    "datePublished" (.page.Date.Format "2006-01-02T15:04:05Z07:00")
-    "dateModified" (.page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
-    "author" $person
-    "inLanguage" site.Language.Locale) -}}
+    "url" $page.Permalink
+    "mainEntityOfPage" $page.Permalink
+    "headline" $page.Title
+    "description" .description
+    "datePublished" ($page.Date.Format $iso)
+    "dateModified" ($page.Lastmod.Format $iso)
+    "author" $author
+    "wordCount" $page.WordCount
+    "inLanguage" site.Language.Locale -}}
+  {{- with .image }}{{ $post = merge $post (dict "image" .) }}{{ end -}}
+  {{- with $page.Params.tags }}{{ $post = merge $post (dict "keywords" .) }}{{ end -}}
+  {{- $graph = slice $post (dict
+    "@type" "BreadcrumbList"
+    "itemListElement" (slice
+      (dict "@type" "ListItem" "position" 1 "name" "Blog" "item" $page.CurrentSection.Permalink)
+      (dict "@type" "ListItem" "position" 2 "name" $page.Title))) -}}
 {{- else -}}
-  {{- $ld = merge $ld (dict "@type" (cond .page.IsPage "WebPage" "CollectionPage") "name" .page.Title) -}}
+  {{- $graph = slice (dict
+    "@type" (cond $page.IsPage "WebPage" "CollectionPage")
+    "url" $page.Permalink
+    "name" $page.Title
+    "description" .description
+    "isPartOf" (dict "@id" $siteID)) -}}
 {{- end -}}
-<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

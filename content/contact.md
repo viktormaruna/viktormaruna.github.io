@@ -1,5 +1,6 @@
 ---
 title: "Contact"
+seoTitle: "Contact Viktor Maruna"
 description: "How to reach Viktor Maruna: email, LinkedIn, GitHub and Signal."
 ---
 

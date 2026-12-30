@@ -1,0 +1,2 @@
+{{- /* Tag pages with fewer than two posts add nothing over the post itself. */ -}}
+{{- return and (eq .Kind "term") (lt (len .RegularPages) 2) -}}

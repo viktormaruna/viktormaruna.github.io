@@ -16,8 +16,15 @@ capitalizeListTitles = false # show tags as written
   mediatype = 'application/rss+xml'
   baseName = 'feed'
 
+# Published as /llms.txt, generated from themes/vm/layouts/home.llms.txt
+[outputFormats.llms]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ['HTML', 'RSS']
+  home = ['HTML', 'RSS', 'llms']
   section = ['HTML']
   taxonomy = ['HTML']
   term = ['HTML']
@@ -36,7 +43,7 @@ capitalizeListTitles = false # show tags as written
   weight = 30
 
 [params]
-  description = 'Viktor Maruna is a Cloud Solution Architect & Data Engineer based in Slovakia, specializing in Data & AI: data platforms, generative AI and cloud architecture on Azure.'
+  description = 'Cloud Solution Architect & Data Engineer in Slovakia. I design data platforms, cloud architecture on Azure and generative AI solutions.'
   image = '/avatar.jpg'
 
   [params.author]
@@ -49,6 +56,14 @@ capitalizeListTitles = false # show tags as written
     repoId = 'R_kgDOPMfe-Q'
     category = 'General'
     categoryId = 'DIC_kwDOPMfe-c4Ct-5F'
+
+# A lastmod in front matter wins over the last git commit
+[frontmatter]
+  lastmod = ['lastmod', ':git', 'date', 'publishDate']
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
 
 [markup.highlight]
   noClasses = false
@@ -76,8 +91,8 @@ capitalizeListTitles = false # show tags as written
     source = 'favicon.svg'
     target = 'static/favicon.svg'
   [[module.mounts]]
-    source = 'llms.txt'
-    target = 'static/llms.txt'
+    source = 'static/avatar.jpg'
+    target = 'assets/avatar.jpg'
   [[module.mounts]]
     source = 'robots.txt'
     target = 'static/robots.txt'

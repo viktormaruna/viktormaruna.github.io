@@ -22,12 +22,25 @@ Fill in `title`, `description` and optionally `tags`, set `draft: false`, and pu
 Tags appear under the post title and get their own page at `/tags/<tag>/`.
 The post is published at `/blog/YYYY/MM/DD/my-post/`.
 
+For a post with images, use a folder: `hugo new blog/my-post/index.md`, put the images next to it and
+write `![Description](photo.jpg)`. Hugo creates resized WebP versions. Set `image: photo.jpg` in the
+front matter to use an image for social sharing.
+
+The "updated" date comes from the last git commit; set `lastmod` in the front matter to override it.
+
+## For search engines and AI
+
+- Each post is also published as Markdown (`index.md`), listed in the generated `/llms.txt`
+  (`themes/vm/layouts/home.llms.txt`). The RSS feed carries full text.
+- Tag pages with a single post are `noindex` and left out of the sitemap.
+- After a deploy, changed pages are submitted to IndexNow (Bing and others).
+
 ## Structure
 
 - `content/`: home page, about, contact and `blog/`
 - `themes/vm/`: the theme (templates, one stylesheet, one small script)
-- `static/`: avatar and `humans.txt`
-- `.well-known/`, `autodiscover/`, `CNAME`, `favicon.svg`, `llms.txt`, `robots.txt`, `site.webmanifest`:
+- `static/`: avatar, icons, `humans.txt` and the IndexNow key file
+- `.well-known/`, `autodiscover/`, `CNAME`, `favicon.svg`, `robots.txt`, `site.webmanifest`:
   kept in the repo root and published at the same paths through `module.mounts` in `hugo.toml`
 
 `.well-known/` holds the Nostr, Bluesky (AT Protocol) and `security.txt` files, so its paths and content must not change by accident.

@@ -1,9 +1,11 @@
 ---
 title: "About"
-description: "Viktor Maruna — Data Engineer and Solution Architect specializing in cloud, data platforms, and AI."
+seoTitle: "About Viktor Maruna – Cloud Solution Architect & Data Engineer"
+description: "Viktor Maruna is a Cloud Solution Architect & Data Engineer at Adastra: 10+ years in data platforms, Azure, Microsoft Fabric and Databricks."
+outputs: ["html", "markdown"]
 ---
 
-I'm Viktor Maruna, a Data Engineer and Solution Architect (Data & Analytics) at [Adastra](https://adastracorp.com/) with over 10 years of experience specializing in enterprise data platforms, cloud architecture and analytics solutions.
+I'm Viktor Maruna, a Cloud Solution Architect & Data Engineer at [Adastra](https://adastracorp.com/) with over 10 years of experience specializing in enterprise data platforms, cloud architecture and analytics solutions.
 
 On the [blog](/blog/), I share technical insights on data engineering, cloud architecture, and real-world solutions, along with lessons learned from architecting data platforms.
 
