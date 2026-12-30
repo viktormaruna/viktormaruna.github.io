@@ -1,0 +1,13 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- with .Data.Terms.Alphabetical }}
+<ul>
+  {{- range . }}
+  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="muted">{{ .Count }}</span></li>
+  {{- end }}
+</ul>
+{{- else }}
+<p class="muted">No tags yet.</p>
+{{- end }}
+{{ end }}

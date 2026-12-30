@@ -4,7 +4,10 @@ title = 'Viktor Maruna'
 theme = 'vm'
 enableGitInfo = true
 enableRobotsTXT = false # robots.txt is a hand-written file in the repo root
-disableKinds = ['taxonomy', 'term']
+capitalizeListTitles = false # show tags as written
+
+[taxonomies]
+  tag = 'tags'
 
 [permalinks.page]
   blog = '/blog/:year/:month/:day/:slugorcontentbasename/'
@@ -16,6 +19,8 @@ disableKinds = ['taxonomy', 'term']
 [outputs]
   home = ['HTML', 'RSS']
   section = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']
 
 [[menus.main]]
   name = 'About'

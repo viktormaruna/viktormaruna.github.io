@@ -66,6 +66,7 @@ code { font: 0.875em/1.5 var(--mono); }
 pre { padding: 1rem; overflow-x: auto; border-radius: 4px; }
 
 .muted { color: var(--muted); }
+.muted a { color: inherit; }
 
 .skip { position: absolute; left: -999rem; }
 .skip:focus { left: 1rem; top: 0.5rem; }

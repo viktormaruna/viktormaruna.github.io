@@ -1,5 +1,8 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
 {{ .Content }}
+{{- if and (eq .Section "blog") site.Taxonomies.tags }}
+<p><a href="{{ "/tags/" | relURL }}">Browse by tag</a></p>
+{{- end }}
 {{ partial "post-list.html" .RegularPages }}
 {{ end }}

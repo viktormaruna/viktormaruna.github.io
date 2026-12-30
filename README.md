@@ -19,6 +19,7 @@ hugo new blog/my-post.md
 ```
 
 Fill in `title`, `description` and optionally `tags`, set `draft: false`, and push to `master`.
+Tags appear under the post title and get their own page at `/tags/<tag>/`.
 The post is published at `/blog/YYYY/MM/DD/my-post/`.
 
 ## Structure

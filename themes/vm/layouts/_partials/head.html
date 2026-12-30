@@ -1,7 +1,7 @@
 {{- $isPost := and .IsPage (eq .Section "blog") -}}
 {{- $title := cond .IsHome (printf "%s – %s" site.Title site.Params.author.jobTitle) (printf "%s – %s" .Title site.Title) -}}
 {{- $summary := .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 160 -}}
-{{- $description := or .Description (cond $isPost $summary "") site.Params.description -}}
+{{- $description := or .Description (cond $isPost $summary "") (cond (eq .Kind "term") (printf "Blog posts tagged %s." .Title) "") site.Params.description -}}
 {{- $image := or .Params.image site.Params.image | absURL -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
