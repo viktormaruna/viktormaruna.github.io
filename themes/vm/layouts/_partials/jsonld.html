@@ -1,0 +1,24 @@
+{{- $a := site.Params.author -}}
+{{- $person := dict "@type" "Person" "name" $a.name "url" site.Home.Permalink -}}
+{{- $ld := dict "@context" "https://schema.org" "url" .page.Permalink "description" .description -}}
+{{- if .page.IsHome -}}
+  {{- $ld = merge $ld $person (dict
+    "jobTitle" $a.jobTitle
+    "image" .image
+    "sameAs" $a.sameAs
+    "address" (dict "@type" "PostalAddress" "addressCountry" "SK")
+    "knowsAbout" (slice "Data Engineering" "Data Platforms" "Cloud Architecture" "Microsoft Azure" "Artificial Intelligence" "Generative AI" "Large Language Models" "Machine Learning")
+    "knowsLanguage" (slice "English" "Slovak")) -}}
+{{- else if .isPost -}}
+  {{- $ld = merge $ld (dict
+    "@type" "BlogPosting"
+    "headline" .page.Title
+    "image" .image
+    "datePublished" (.page.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" $person
+    "inLanguage" site.Language.Locale) -}}
+{{- else -}}
+  {{- $ld = merge $ld (dict "@type" (cond .page.IsPage "WebPage" "CollectionPage") "name" .page.Title) -}}
+{{- end -}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>

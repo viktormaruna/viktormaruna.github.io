@@ -16,8 +16,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.164.0
-      HUGO_DEB_SHA256: 8325f3653032d0fc536503691f4833dc4eb6c6be02ee62466758f3f37a7f2fcd
+      HUGO_VERSION: 0.173.2
+      HUGO_DEB_SHA256: 4d0bbdb7f0ba1a5909964089bd7b610e351005e9a153034be3be644cba34c9c6
     steps:
       - name: Install Hugo CLI
         run: |
@@ -25,7 +25,7 @@ jobs:
           echo "${HUGO_DEB_SHA256}  ${{ runner.temp }}/hugo.deb" | sha256sum -c -
           sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build with Hugo
         run: hugo --gc --minify
       - name: Check external links

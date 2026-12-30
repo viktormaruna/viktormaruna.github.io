@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="intro">
+  <img src="{{ "/avatar.jpg" | relURL }}" alt="Viktor Maruna" width="88" height="88">
+  <h1>{{ .Title }}</h1>
+</div>
+{{ .Content }}
+<h2>Latest posts</h2>
+{{ $posts := where site.RegularPages "Section" "blog" }}
+{{ partial "post-list.html" (first 5 $posts) }}
+{{ if gt (len $posts) 5 }}<p><a href="{{ "/blog/" | relURL }}">All posts</a></p>{{ end }}
+{{ end }}

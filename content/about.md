@@ -1,14 +1,11 @@
 ---
 title: "About"
 description: "Viktor Maruna — Data Engineer and Solution Architect specializing in cloud, data platforms, and AI."
-type: "staticpage"
-sitemap:
-  priority: 0.8
 ---
 
 I'm Viktor Maruna, a Data Engineer and Solution Architect (Data & Analytics) at [Adastra](https://adastracorp.com/) with over 10 years of experience specializing in enterprise data platforms, cloud architecture and analytics solutions.
 
-In this blog, I share technical insights on data engineering, cloud architecture, and real-world solutions, along with lessons learned from architecting data platforms.
+On the [blog](/blog/), I share technical insights on data engineering, cloud architecture, and real-world solutions, along with lessons learned from architecting data platforms.
 
 ## Expertise
 
@@ -71,8 +68,6 @@ Presented *"From Data to Decisions: AI-Powered Analytics in Action"* — leverag
 
 Delivered *"Microsoft Fabric Roadmap, Use Cases and Hands-On Demo"* — showcasing real-world Fabric applications and live demos to accelerate data-driven innovation. Co-hosted by Adastra & Microsoft.
 
-## Let's Connect
+## Contact
 
-Feel free to reach out — always happy to connect with fellow data and cloud practitioners.
-
-Connect with me on [LinkedIn](https://www.linkedin.com/in/viktormaruna/), [GitHub](https://github.com/viktormaruna), or follow my technical posts through the [RSS feed](/feed.xml).
+Always happy to connect with fellow data and cloud practitioners. See the [contact page](/contact/).

@@ -1,59 +1,81 @@
-baseURL = 'https://dev.viktormaruna.com/'
+baseURL = 'https://viktormaruna.com/'
 locale = 'en-us'
-title = 'Viktor Maruna — Cloud, Data & AI'
-enableRobotsTXT = false
-enableGitInfo = true
-
+title = 'Viktor Maruna'
 theme = 'vm'
+enableGitInfo = true
+enableRobotsTXT = false # robots.txt is a hand-written file in the repo root
+disableKinds = ['taxonomy', 'term']
 
-[pagination]
-  pagerSize = 10
+[permalinks.page]
+  blog = '/blog/:year/:month/:day/:slugorcontentbasename/'
 
-[taxonomies]
-  tag = "tags"
-
-# RSS Feed configuration
-[outputFormats]
-  [outputFormats.RSS]
-    mediatype = "application/rss"
-    baseName = "feed"
+[outputFormats.RSS]
+  mediatype = 'application/rss+xml'
+  baseName = 'feed'
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ['HTML', 'RSS']
+  section = ['HTML']
+
+[[menus.main]]
+  name = 'About'
+  pageRef = '/about'
+  weight = 10
+[[menus.main]]
+  name = 'Blog'
+  pageRef = '/blog'
+  weight = 20
+[[menus.main]]
+  name = 'Contact'
+  pageRef = '/contact'
+  weight = 30
 
 [params]
-  description = "Cloud, Data & AI"
+  description = 'Viktor Maruna is a Cloud Solution Architect & Data Engineer based in Slovakia, specializing in Data & AI: data platforms, generative AI and cloud architecture on Azure.'
+  image = '/avatar.jpg'
 
   [params.author]
-    name = "Viktor Maruna"
-    url = "https://viktormaruna.com"
-    linkedin = "https://linkedin.com/in/viktormaruna/"
-    github = "https://github.com/viktormaruna"
+    name = 'Viktor Maruna'
+    jobTitle = 'Cloud Solution Architect & Data Engineer'
+    sameAs = ['https://www.linkedin.com/in/viktormaruna/', 'https://github.com/viktormaruna']
 
   [params.giscus]
-    repo = "viktormaruna/viktormaruna.github.io-dev"
-    repoId = "R_kgDOPMfe-Q"
-    category = "General"
-    categoryId = "DIC_kwDOPMfe-c4Ct-5F"
-
-[markup.tableOfContents]
-  startLevel = 2
-  endLevel   = 4
-  ordered    = false
+    repo = 'viktormaruna/viktormaruna.github.io-dev'
+    repoId = 'R_kgDOPMfe-Q'
+    category = 'General'
+    categoryId = 'DIC_kwDOPMfe-c4Ct-5F'
 
 [markup.highlight]
-  codeFences  = true
-  guessSyntax = true
-  noClasses   = false
+  noClasses = false
 
-[imaging]
-  quality = 85
-  resampleFilter = "Lanczos"
-
-  [imaging.exif]
-    disableDate    = true
-    disableLatLong = true
-
-[caches]
-  [caches.images]
-    dir = ':cacheDir/images'
+# Files that must stay in the repo root (domain verification, mail autodiscovery, ...)
+# are published at the same paths. Defining any mount disables the defaults,
+# so content and static are listed too.
+[module]
+  [[module.mounts]]
+    source = 'content'
+    target = 'content'
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+  [[module.mounts]]
+    source = '.well-known'
+    target = 'static/.well-known'
+  [[module.mounts]]
+    source = 'autodiscover'
+    target = 'static/autodiscover'
+  [[module.mounts]]
+    source = 'CNAME'
+    target = 'static/CNAME'
+  [[module.mounts]]
+    source = 'favicon.svg'
+    target = 'static/favicon.svg'
+  [[module.mounts]]
+    source = 'llms.txt'
+    target = 'static/llms.txt'
+  [[module.mounts]]
+    source = 'robots.txt'
+    target = 'static/robots.txt'
+  [[module.mounts]]
+    source = 'site.webmanifest'
+    target = 'static/site.webmanifest'

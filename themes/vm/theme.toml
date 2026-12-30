@@ -1,12 +1,11 @@
 name = 'vm'
 license = 'MIT'
-licenselink = 'https://github.com/viktormaruna/viktormaruna.github.io-dev/blob/main/themes/vm/LICENSE'
-description = 'Minimal single-file blog theme: inline CSS/JS, dark mode, client-side search, Giscus comments'
-homepage = 'https://github.com/viktormaruna/viktormaruna.github.io-dev'
-demosite = 'https://dev.viktormaruna.com'
-
-tags = ['blog', 'minimal', 'dark-mode', 'search']
-features = ['dark mode', 'client-side search', 'giscus comments', 'reading progress', 'table of contents', 'copy code button']
+licenselink = 'https://github.com/viktormaruna/viktormaruna.github.io/blob/master/themes/vm/LICENSE'
+description = 'Minimal text-first theme for viktormaruna.com'
+homepage = 'https://github.com/viktormaruna/viktormaruna.github.io'
+demosite = 'https://viktormaruna.com'
+tags = ['blog', 'minimal', 'dark-mode']
+features = ['automatic dark mode', 'giscus comments', 'RSS']
 
 [author]
   name = 'Viktor Maruna'

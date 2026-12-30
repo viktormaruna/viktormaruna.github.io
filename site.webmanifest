@@ -4,13 +4,13 @@
     "description": "Cloud Solution Architect & Data Engineer focusing on Data & AI",
     "icons": [
         {
-            "src": "favicon.svg",
+            "src": "/favicon.svg",
             "sizes": "any",
             "type": "image/svg+xml"
         }
     ],
-    "theme_color": "#fafafa",
-    "background_color": "#fafafa",
+    "theme_color": "#ffffff",
+    "background_color": "#ffffff",
     "display": "standalone",
     "start_url": "/"
 }

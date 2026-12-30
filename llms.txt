@@ -9,7 +9,7 @@ Viktor Maruna designs and builds Data & AI solutions. His areas of expertise:
 - AI and machine learning: generative AI, large language models (LLMs), ML solutions, AI-powered applications
 - Data & AI strategy: enterprise data & AI architecture, solution design, technical advisory
 
-He speaks English and Slovak. This site is a single-page personal profile; his technical writing is published on the dev blog listed below.
+He speaks English and Slovak. This site contains his profile, contact details and technical blog.
 
 ## Contact
 
@@ -20,5 +20,8 @@ He speaks English and Slovak. This site is a single-page personal profile; his t
 
 ## Links
 
-- [Home page](https://viktormaruna.com/): Personal profile with bio and contact links
-- [Dev Blog](https://dev.viktormaruna.com/): Technical articles on Data & AI, Azure, and engineering
+- [Home page](https://viktormaruna.com/): Short introduction and latest posts
+- [About](https://viktormaruna.com/about/): Expertise, certifications and speaking
+- [Contact](https://viktormaruna.com/contact/): Ways to get in touch
+- [Blog](https://viktormaruna.com/blog/): Technical articles on Data & AI, Azure, and engineering
+- [RSS feed](https://viktormaruna.com/feed.xml): New blog posts
