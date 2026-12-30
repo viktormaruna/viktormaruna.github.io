@@ -11,21 +11,28 @@ On the [blog](/blog/), I share technical insights on data engineering, cloud arc
 
 ## Expertise
 
-A decade of hands-on experience across the full data and cloud stack, with a focus on Microsoft Azure.
+- **Data platforms:** Microsoft Fabric, Azure Databricks, Azure Synapse Analytics, SQL Server, Azure SQL, Cosmos DB, PostgreSQL
+- **Architecture:** Lakehouses, data lakes and data warehouses on Azure, including security, networking and governance; some AWS
+- **Engineering:** Python, SQL, Apache Spark, Kafka, Event Hubs, Data Factory, Terraform, and CI/CD with Azure DevOps and GitHub
+- **AI:** Microsoft Foundry, GitHub Copilot
 
-- **Data Analytics Platforms:** Microsoft Fabric, Azure Databricks, Azure Synapse Analytics, Microsoft Foundry
-- **Cloud Platforms:** Azure (IaaS/PaaS, security, networking, governance), AWS
-- **Cloud Architecture:** Solution design, Infrastructure as Code (Terraform), CI/CD, Azure DevOps
-- **Data Architecture:** Data lakes, lakehouses, data warehouses, performance tuning and optimisation
-- **Data Integration & Engineering:** Azure Data Factory, Azure Event Hubs, Kafka, Sqoop, Apache Spark
-- **Databases & Storage:** Microsoft SQL Server, Azure SQL Database, Azure Cosmos DB, Azure Data Lake Storage, PostgreSQL
-- **Programming & Scripting:** SQL, T-SQL, Python, Apache Spark, Bash, PowerShell
-- **Big Data:** Hadoop (Cloudera, Hortonworks), Impala, Hive, HDFS
-- **DevOps & Version Control:** Azure DevOps, GitHub, Git, GitHub Copilot
+Before the cloud, I worked with Hadoop (Cloudera and Hortonworks), including Hive, Impala and Sqoop.
 
-## Professional Certifications
+## Speaking
 
-Continuously investing in professional development — currently holding active certifications across Microsoft, Databricks, and AWS.
+I occasionally speak at industry events about data engineering and cloud analytics.
+
+**[Microsoft Cloud & AI Day](https://msevents.microsoft.com/event?id=137986561)** · *Bucharest, Romania · Nov 2025*
+
+Presented *"From Data to Decisions: AI-Powered Analytics in Action"* on using AI and cloud analytics to make operational decisions. Hosted by Microsoft (EMEA roadshow).
+
+**Microsoft Fabric Workshop** · *Bratislava, Slovakia · Apr 2024*
+
+Delivered *"Microsoft Fabric Roadmap, Use Cases and Hands-On Demo"* with real Fabric use cases and live demos. Co-hosted by Adastra and Microsoft.
+
+## Certifications
+
+Certifications I have earned from Databricks, Microsoft and AWS. Some have since expired or been retired; each link leads to the credential.
 
 **Databricks**
 
@@ -57,18 +64,6 @@ Continuously investing in professional development — currently holding active 
 - [AWS Certified Cloud Practitioner](https://www.credly.com/badges/8c137df1-c940-4bc1-ab7b-e9d5f7c848f2) *Issued Mar 2021*
 - [AWS Certified Data Analytics – Specialty](https://www.credly.com/badges/48ed7a12-1fd1-4a53-be48-ba89452ecfe1) *Issued Nov 2021 · Expired Nov 2024*
 - [AWS Certified Solutions Architect – Associate](https://www.credly.com/badges/5c0fcf3a-cd1b-4c59-a9d2-dbdadd861c51) *Issued Mar 2021 · Expired Mar 2024*
-
-## Speaking
-
-Occasionally speaking at industry events on data engineering and cloud analytics topics.
-
-**[Microsoft Cloud & AI Day](https://msevents.microsoft.com/event?id=137986561)** · *Bucharest, Romania · Nov 2025*
-
-Presented *"From Data to Decisions: AI-Powered Analytics in Action"* — leveraging AI and cloud analytics to convert data into actionable operational decisions. Hosted by Microsoft (EMEA roadshow).
-
-**Microsoft Fabric Workshop** · *Bratislava, Slovakia · Apr 2024*
-
-Delivered *"Microsoft Fabric Roadmap, Use Cases and Hands-On Demo"* — showcasing real-world Fabric applications and live demos to accelerate data-driven innovation. Co-hosted by Adastra & Microsoft.
 
 ## Contact
 
