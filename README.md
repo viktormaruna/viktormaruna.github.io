@@ -20,7 +20,8 @@ hugo new blog/my-post.md
 
 Fill in `title`, `description` and optionally `tags`, set `draft: false`, and push to `master`.
 Tags appear under the post title and get their own page at `/tags/<tag>/`.
-The post is published at `/blog/YYYY/MM/DD/my-post/`.
+The post is published at `/blog/my-post/`. The address comes from the file name: use 3 to 5 lowercase words
+with hyphens, and do not change it after publishing. Comments are tied to the address, and links would break.
 
 For a post with images, use a folder: `hugo new blog/my-post/index.md`, put the images next to it and
 write `![Description](photo.jpg)`. Hugo creates resized WebP versions. Set `image: photo.jpg` in the

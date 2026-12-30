@@ -9,9 +9,6 @@ capitalizeListTitles = false # show tags as written
 [taxonomies]
   tag = 'tags'
 
-[permalinks.page]
-  blog = '/blog/:year/:month/:day/:slugorcontentbasename/'
-
 [outputFormats.RSS]
   mediatype = 'application/rss+xml'
   baseName = 'feed'
