@@ -1,19 +1,9 @@
 ---
 title: "Contact"
 seoTitle: "Contact Viktor Maruna"
-description: "How to reach Viktor Maruna: email, LinkedIn, GitHub and Signal."
-layout: "contact"
-email: ["mail", "viktormaruna.com"] # split so that simple bots do not collect it
-links:
-  - name: "LinkedIn"
-    text: "in/viktormaruna"
-    url: "https://www.linkedin.com/in/viktormaruna/"
-  - name: "GitHub"
-    text: "viktormaruna"
-    url: "https://github.com/viktormaruna"
-  - name: "Signal"
-    text: "Open a chat"
-    url: "https://signal.me/#eu/sEdMOWUKhdmkz1o4VId6bZczx2pdunRxrM9qbVA3rXtI3nF1LkVMkqh_SdE8XYp1"
+description: "How to reach Viktor Maruna: email, Twitter, Bluesky, GitHub and LinkedIn."
 ---
 
-Email is the best way to reach me. You can write in English or Slovak.
+The best way to reach me is email: {{< email "mail" "viktormaruna.com" >}}. You can write in English or Slovak.
+
+You can also find me on [Twitter](https://x.com/viktormaruna), [Bluesky](https://bsky.app/profile/viktormaruna.com), [GitHub](https://github.com/viktormaruna), and [LinkedIn](https://www.linkedin.com/in/viktormaruna/).

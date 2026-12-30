@@ -14,7 +14,7 @@ He speaks English and Slovak.
 ## Pages
 
 {{ with site.GetPage "/about" }}- [About]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ end }}): Expertise, certifications and speaking
-{{ end }}- [Contact]({{ "/contact/" | absURL }}): Email, LinkedIn, GitHub and Signal
+{{ end }}- [Contact]({{ "/contact/" | absURL }}): Email and social profiles
 - [Blog]({{ "/blog/" | absURL }}): All articles
 - [RSS feed]({{ "/feed.xml" | absURL }}): Full text of new articles
 
@@ -23,7 +23,8 @@ He speaks English and Slovak.
 - [Email](mailto:mail@viktormaruna.com): Preferred way to get in touch
 - [LinkedIn](https://www.linkedin.com/in/viktormaruna/): Professional profile and experience
 - [GitHub](https://github.com/viktormaruna): Open-source projects and code
-- [Signal](https://signal.me/#eu/sEdMOWUKhdmkz1o4VId6bZczx2pdunRxrM9qbVA3rXtI3nF1LkVMkqh_SdE8XYp1): Secure messaging
+- [Bluesky](https://bsky.app/profile/viktormaruna.com)
+- [Twitter](https://x.com/viktormaruna)
 {{ with where site.RegularPages "Section" "blog" }}
 ## Articles
 

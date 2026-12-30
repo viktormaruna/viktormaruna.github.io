@@ -46,7 +46,7 @@ capitalizeListTitles = false # show tags as written
   [params.author]
     name = 'Viktor Maruna'
     jobTitle = 'Cloud Solution Architect & Data Engineer'
-    sameAs = ['https://www.linkedin.com/in/viktormaruna/', 'https://github.com/viktormaruna']
+    sameAs = ['https://www.linkedin.com/in/viktormaruna/', 'https://github.com/viktormaruna', 'https://bsky.app/profile/viktormaruna.com', 'https://x.com/viktormaruna']
 
   [params.giscus]
     repo = 'viktormaruna/viktormaruna.github.io-dev'
