@@ -21,7 +21,7 @@
     {{ block "main" . }}{{ end }}
   </main>
   <footer class="site-footer">
-    © {{ now.Year }} {{ site.Params.author.name }} · <a href="{{ "/feed.xml" | relURL }}">RSS</a>
+    © {{ math.Max 2027 now.Year }} {{ site.Params.author.name }} · <a href="{{ "/feed.xml" | relURL }}">RSS</a>
   </footer>
 </body>
 </html>

@@ -22,7 +22,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  font-size: 87.5%; /* 14px; all sizes below are in rem */
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   max-width: 42rem;
