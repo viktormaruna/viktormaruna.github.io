@@ -148,53 +148,24 @@
     time { flex: none; inline-size: 6.5rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   }
 
-  /* Contact: the link covers its whole row */
+  /* Contact: icon, name and link, in the style of the post list */
   .contacts {
-    max-inline-size: 26rem;
     margin-block: 1.5rem 0;
     padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 8px;
     list-style: none;
-    overflow: clip;
 
-    li {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      position: relative;
-      margin: 0;
-      padding: 0.6rem 0.9rem;
-      font-size: 0.9375rem;
-      line-height: 1.45;
+    li { display: flex; align-items: center; gap: 0.75rem; margin: 0; }
+    svg { flex: none; inline-size: 1.2rem; block-size: 1.2rem; color: var(--muted); }
 
-      & + & { border-block-start: 1px solid var(--line); }
-
-      &:has(a:hover) {
-        background: var(--code-bg);
-
-        svg { color: var(--accent); }
-      }
-
-      &:has(a:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
-    }
-
-    svg { flex: none; inline-size: 1.25rem; block-size: 1.25rem; color: var(--muted); transition: color 0.15s; }
-    b { display: block; color: var(--text); font-weight: 600; }
-
-    a {
-      color: var(--muted);
-      text-decoration: none;
-
-      &::after { content: ""; position: absolute; inset: 0; }
-      &:focus-visible { outline: none; }
-    }
+    div, li > a { display: flex; gap: 0.75rem; padding-block: 0.4rem; text-decoration: none; }
+    li > a span { text-decoration: underline; }
+    li > a:hover span { text-decoration-thickness: 2px; }
+    b { inline-size: 4.5rem; color: var(--muted); font-weight: 400; }
 
     .copy {
-      position: relative;
-      margin-inline-start: auto;
+      padding: 0.1rem 0.5rem;
 
-      @media (width < 22rem) { display: none; }
+      @media (width < 25rem) { display: none; }
     }
   }
 
