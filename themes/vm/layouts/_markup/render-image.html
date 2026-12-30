@@ -3,15 +3,15 @@
 {{- $img := or (.PageInner.Resources.Get .Destination) (resources.Get .Destination) -}}
 {{- $priority := cond (eq .Ordinal 0) `fetchpriority="high"` `loading="lazy"` -}}
 {{- if and $img (in (slice "jpeg" "png" "webp") $img.MediaType.SubType) -}}
-  {{- $max := math.Min $img.Width 1106 | int -}}
+  {{- $max := math.Min $img.Width 1186 | int -}}
   {{- $large := $img.Resize (printf "%dx webp" $max) -}}
   {{- $srcset := slice (printf "%s %dw" $large.RelPermalink $large.Width) -}}
-  {{- range slice 360 553 -}}
+  {{- range slice 360 593 -}}
     {{- if lt . $max -}}
       {{- $srcset = $srcset | append (printf "%s %dw" ($img.Resize (printf "%dx webp" .)).RelPermalink .) -}}
     {{- end -}}
   {{- end -}}
-<img src="{{ $large.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 590px) 553px, calc(100vw - 35px)" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} {{ $priority | safeHTMLAttr }} decoding="async">
+<img src="{{ $large.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="(min-width: 630px) 593px, calc(100vw - 38px)" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} {{ $priority | safeHTMLAttr }} decoding="async">
 {{- else -}}
   {{- with $img }}{{ $src = .RelPermalink }}{{ end -}}
 <img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} {{ $priority | safeHTMLAttr }} decoding="async">
