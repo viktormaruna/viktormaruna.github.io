@@ -4,7 +4,7 @@ Personal site and blog of Viktor Maruna, built with [Hugo](https://gohugo.io/) a
 
 ## Local development
 
-Requires Hugo 0.173.2 (the version CI uses).
+Requires Hugo 0.174.0 (the version CI uses).
 
 ```bash
 hugo server       # http://localhost:1313, live reload
