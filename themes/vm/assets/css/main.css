@@ -119,6 +119,9 @@
     a { color: inherit; }
   }
 
+  /* About: dates after certifications */
+  .about li > a + em { color: var(--muted); font-size: 0.8rem; font-style: normal; white-space: nowrap; }
+
   /* Home */
   .intro {
     display: flex;
