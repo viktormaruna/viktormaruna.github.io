@@ -149,6 +149,30 @@
     time { flex: none; inline-size: 6.5rem; color: var(--muted); font-variant-numeric: tabular-nums; }
   }
 
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block: 1.5rem;
+    padding: 0;
+    list-style: none;
+
+    li { margin: 0; }
+
+    a {
+      display: block;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      color: var(--text);
+      text-decoration: none;
+
+      &:hover { border-color: var(--accent); color: var(--accent); }
+    }
+
+    span { margin-inline-start: 0.2rem; font-size: 0.875rem; }
+  }
+
   /* Post */
   .anchor {
     margin-inline-start: 0.4rem;

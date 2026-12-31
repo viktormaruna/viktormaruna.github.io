@@ -2,12 +2,13 @@
 <h1>{{ .Title }}</h1>
 {{ .Content }}
 {{- with .Data.Terms.Alphabetical }}
-<ul>
+<ul class="tags">
   {{- range . }}
-  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="muted">{{ .Count }}</span></li>
+  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <span class="muted">{{ .Count }}</span></a></li>
   {{- end }}
 </ul>
 {{- else }}
 <p class="muted">No tags yet.</p>
 {{- end }}
+<p class="muted"><a href="{{ "/blog/" | relURL }}">All posts</a></p>
 {{ end }}
