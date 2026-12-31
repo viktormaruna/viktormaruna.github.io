@@ -8,4 +8,4 @@ cascade:
     outputs: ["html", "markdown"]
 ---
 
-Notes on data engineering, cloud architecture and AI. There is also an [RSS feed](/feed.xml).
+I write about what I learn while working with data, cloud and AI.
