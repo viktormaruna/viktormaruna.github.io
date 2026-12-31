@@ -22,7 +22,6 @@ He speaks English and Slovak.
 
 - [LinkedIn](https://www.linkedin.com/in/viktormaruna/): Professional profile and experience
 - [GitHub](https://github.com/viktormaruna): Open-source projects and code
-- [Bluesky](https://bsky.app/profile/viktormaruna.com)
 - [Twitter](https://x.com/viktormaruna)
 {{ with where site.RegularPages "Section" "blog" }}
 ## Articles

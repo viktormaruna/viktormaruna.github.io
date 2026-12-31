@@ -7,7 +7,7 @@ outputs: ["html", "markdown"]
 
 I'm Viktor Maruna, a Cloud Solution Architect & Data Engineer at [Adastra](https://adastracorp.com/). I have worked with data platforms and cloud architecture for over 10 years.
 
-I write about data engineering and cloud architecture on the [blog](/blog/).
+I write about data engineering, Azure and AI on the [blog](/blog/).
 
 ## Expertise
 
@@ -32,7 +32,7 @@ Delivered *"Microsoft Fabric Roadmap, Use Cases and Hands-On Demo"* with use cas
 
 Certifications and accreditations I have earned over the years.
 
-**Microsoft**
+### Microsoft
 
 - [Azure Solutions Architect Expert](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/a687bfd4af658c6e) *(May 2021 – May 2028)*
 - [Fabric Data Engineer Associate](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/e9f35b245c2476e1) *(Jan 2025 – Jan 2028)*
@@ -47,7 +47,7 @@ Certifications and accreditations I have earned over the years.
 - [Azure Data Engineer Associate](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/6518ca0d0e056fff) *(Jun 2020 – Jun 2026)*
 - [Azure IoT Developer Specialty](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/b178f8b9759e11e7) *(Oct 2020 – Oct 2025)*
 
-**Databricks**
+### Databricks
 
 - [Data Engineer Associate](https://credentials.databricks.com/ba1afccb-0333-4363-997b-292ed784ab5b) *(Jan 2025 – Jan 2027)*
 - [Associate Developer for Apache Spark 3.0](https://credentials.databricks.com/d19805f1-32eb-4dc1-a34d-9d8c77776ddc) *(Aug 2023)*
@@ -57,12 +57,8 @@ Certifications and accreditations I have earned over the years.
 - [Databricks Fundamentals](https://credentials.databricks.com/630bfd56-59b3-4e35-a43b-95b625d39384) *(Dec 2025)*
 - [Databricks Lakehouse Fundamentals](https://credentials.databricks.com/513470a7-66e0-4a77-9a24-d1892ca083e3) *(Jan 2025)*
 
-**Amazon Web Services (AWS)**
+### Amazon Web Services (AWS)
 
 - [Cloud Practitioner](https://www.credly.com/badges/8c137df1-c940-4bc1-ab7b-e9d5f7c848f2) *(Mar 2021 – Nov 2029)*
 - [Solutions Architect – Associate](https://www.credly.com/badges/5c0fcf3a-cd1b-4c59-a9d2-dbdadd861c51) *(Mar 2021 – Mar 2024)*
 - [Data Analytics – Specialty](https://www.credly.com/badges/48ed7a12-1fd1-4a53-be48-ba89452ecfe1) *(Nov 2021 – Nov 2024)*
-
-## Contact
-
-My email and profiles are on the [contact page](/contact/).

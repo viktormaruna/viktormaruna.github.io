@@ -29,7 +29,7 @@
   }
 
   body {
-    max-inline-size: 42rem;
+    max-inline-size: 38rem;
     margin: 0 auto;
     padding: 1.5rem 1.25rem 2.5rem;
     background: var(--bg);
