@@ -32,7 +32,7 @@ Delivered *"Microsoft Fabric Roadmap, Use Cases and Hands-On Demo"* with use cas
 
 ## Certifications
 
-Certifications I have earned from Microsoft, Databricks and AWS. Dates show when each was issued and when it expires; a single date means it does not expire.
+Issue and expiry dates are in parentheses; a single date means no expiry.
 
 **Microsoft**
 
