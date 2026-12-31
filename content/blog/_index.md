@@ -7,3 +7,5 @@ cascade:
       kind: page
     outputs: ["html", "markdown"]
 ---
+
+Articles about data engineering, Azure and AI, and occasionally something more general.
