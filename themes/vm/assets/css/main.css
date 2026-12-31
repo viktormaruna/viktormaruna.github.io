@@ -23,6 +23,7 @@
 
   html {
     font-size: 93.75%; /* 15px; all sizes below are in rem */
+    scrollbar-gutter: stable; /* keeps the header in place on pages with and without a scrollbar */
     text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%; /* Safari */
   }
