@@ -11,12 +11,10 @@ I write about data engineering and cloud architecture on the [blog](/blog/).
 
 ## Expertise
 
-- **Data platforms:** Microsoft Fabric, Azure Databricks, Azure Synapse Analytics, SQL Server, Azure SQL, Cosmos DB, PostgreSQL
+- **Data platforms:** Microsoft Fabric, Azure Databricks, Azure Synapse Analytics, SQL Server, Azure SQL, Cosmos DB, PostgreSQL, Hadoop (Cloudera and Hortonworks; Hive, Impala, Sqoop)
 - **Architecture:** Lakehouses, data lakes and data warehouses on Azure, including security, networking and governance; some AWS
 - **Engineering:** Python, SQL, Apache Spark, Kafka, Event Hubs, Data Factory, Terraform, and CI/CD with Azure DevOps and GitHub
 - **AI:** Microsoft Foundry, GitHub Copilot
-
-I have also worked with Hadoop (Cloudera and Hortonworks), including Hive, Impala and Sqoop.
 
 ## Speaking
 
