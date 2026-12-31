@@ -14,13 +14,12 @@ He speaks English and Slovak.
 ## Pages
 
 {{ with site.GetPage "/about" }}- [About]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ end }}): Expertise, certifications and speaking
-{{ end }}- [Contact]({{ "/contact/" | absURL }}): Email and social profiles
+{{ end }}- [Contact]({{ "/contact/" | absURL }}): Email address (the preferred way to get in touch) and social profiles
 - [Blog]({{ "/blog/" | absURL }}): All articles
 - [RSS feed]({{ "/feed.xml" | absURL }}): Full text of new articles
 
 ## Contact
 
-- [Email](mailto:mail@viktormaruna.com): Preferred way to get in touch
 - [LinkedIn](https://www.linkedin.com/in/viktormaruna/): Professional profile and experience
 - [GitHub](https://github.com/viktormaruna): Open-source projects and code
 - [Bluesky](https://bsky.app/profile/viktormaruna.com)
