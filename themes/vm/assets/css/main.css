@@ -105,7 +105,7 @@
       text-decoration: none;
 
       &:hover { color: var(--text); }
-      &[aria-current] { color: var(--text); text-decoration: underline; }
+      &[aria-current] { color: var(--text); }
     }
   }
 
