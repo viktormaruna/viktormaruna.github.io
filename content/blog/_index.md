@@ -7,5 +7,3 @@ cascade:
       kind: page
     outputs: ["html", "markdown"]
 ---
-
-I write about what I learn while working with data, cloud and AI.
