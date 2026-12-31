@@ -32,7 +32,7 @@ Delivered *"Microsoft Fabric Roadmap, Use Cases and Hands-On Demo"* with use cas
 
 ## Certifications
 
-Issue and expiry dates are in parentheses; a single date means no expiry.
+Certifications and accreditations I have earned over the years.
 
 **Microsoft**
 
@@ -53,9 +53,6 @@ Issue and expiry dates are in parentheses; a single date means no expiry.
 
 - [Data Engineer Associate](https://credentials.databricks.com/ba1afccb-0333-4363-997b-292ed784ab5b) *(Jan 2025 – Jan 2027)*
 - [Associate Developer for Apache Spark 3.0](https://credentials.databricks.com/d19805f1-32eb-4dc1-a34d-9d8c77776ddc) *(Aug 2023)*
-
-**Databricks Academy accreditations**
-
 - [Azure Databricks Platform Architect](https://credentials.databricks.com/cbaa96f5-1144-4b4c-bfb9-26ecf5f17b9d) *(Dec 2025)*
 - [Platform Administrator](https://credentials.databricks.com/8c9f23d1-daa9-4701-86ba-db580cd66f80) *(Dec 2025)*
 - [Generative AI Fundamentals](https://credentials.databricks.com/4c37007c-a447-461f-8a42-ff30c89b4378) *(Jul 2023)*
