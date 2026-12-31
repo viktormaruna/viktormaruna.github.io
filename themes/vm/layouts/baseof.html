@@ -22,6 +22,9 @@
   </main>
   <footer class="site-footer">
     © {{ math.Max 2027 now.Year }} {{ site.Params.author.name }} · <a href="{{ "/feed.xml" | relURL }}">RSS</a>
+    {{- if eq .Section "blog" }}
+    <br>Blog content: <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code snippets: <a href="https://github.com/viktormaruna/viktormaruna.github.io/blob/master/LICENSE">MIT</a>
+    {{- end }}
   </footer>
 </body>
 </html>
