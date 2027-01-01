@@ -1,7 +1,8 @@
 # Security contact information for viktormaruna.com (RFC 9116)
 # This is a personal, static website. There is no bug bounty program.
 
-Contact: mailto:security@viktormaruna.com
+Contact: mailto:mail@viktormaruna.com
+Encryption: https://viktormaruna.com/.well-known/openpgpkey/hu/dizb37aqa5h4skgu7jf1xjr4q71w4paq
 Expires: 2027-08-25T00:00:00.000Z
 Preferred-Languages: en, sk
 Canonical: https://viktormaruna.com/.well-known/security.txt
