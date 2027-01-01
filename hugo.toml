@@ -49,10 +49,10 @@ capitalizeListTitles = false # show tags as written
     sameAs = ['https://www.linkedin.com/in/viktormaruna/', 'https://github.com/viktormaruna', 'https://x.com/viktormaruna']
 
   [params.giscus]
-    repo = 'viktormaruna/viktormaruna.github.io-dev'
-    repoId = 'R_kgDOPMfe-Q'
-    category = 'General'
-    categoryId = 'DIC_kwDOPMfe-c4Ct-5F'
+    repo = 'viktormaruna/viktormaruna.github.io'
+    repoId = 'MDEwOlJlcG9zaXRvcnkxMjk0OTc5OTc='
+    category = 'Announcements' # only maintainers and the giscus app can open threads here
+    categoryId = 'DIC_kwDOB7f7jc4DO8gt'
 
 # A lastmod in front matter wins over the last git commit
 [frontmatter]
