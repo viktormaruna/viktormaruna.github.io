@@ -1,0 +1,98 @@
+baseURL = 'https://viktormaruna.com/'
+locale = 'en-US'
+title = 'Viktor Maruna'
+theme = 'vm'
+enableGitInfo = true
+enableRobotsTXT = false # robots.txt is a hand-written file in the repo root
+capitalizeListTitles = false # show tags as written
+
+[taxonomies]
+  tag = 'tags'
+
+[outputFormats.RSS]
+  mediatype = 'application/rss+xml'
+  baseName = 'feed'
+
+# Published as /llms.txt, generated from themes/vm/layouts/home.llms.txt
+[outputFormats.llms]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ['HTML', 'RSS', 'llms']
+  section = ['HTML']
+  taxonomy = ['HTML']
+  term = ['HTML']
+
+[[menus.main]]
+  name = 'About'
+  pageRef = '/about'
+  weight = 10
+[[menus.main]]
+  name = 'Blog'
+  pageRef = '/blog'
+  weight = 20
+[[menus.main]]
+  name = 'Contact'
+  pageRef = '/contact'
+  weight = 30
+
+[params]
+  description = 'Cloud Solution Architect & Data Engineer in Slovakia. I design and build data platforms on Azure, and work with generative AI.'
+  image = '/avatar.jpg'
+
+  [params.author]
+    name = 'Viktor Maruna'
+    jobTitle = 'Cloud Solution Architect & Data Engineer'
+    sameAs = ['https://www.linkedin.com/in/viktormaruna/', 'https://github.com/viktormaruna', 'https://x.com/viktormaruna']
+
+  [params.giscus]
+    repo = 'viktormaruna/viktormaruna.github.io-dev'
+    repoId = 'R_kgDOPMfe-Q'
+    category = 'General'
+    categoryId = 'DIC_kwDOPMfe-c4Ct-5F'
+
+# A lastmod in front matter wins over the last git commit
+[frontmatter]
+  lastmod = ['lastmod', ':git', 'date', 'publishDate']
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+[markup.highlight]
+  noClasses = false
+
+# Files that must stay in the repo root (domain verification, mail autodiscovery, ...)
+# are published at the same paths. Defining any mount disables the defaults,
+# so content and static are listed too.
+[module]
+  [[module.mounts]]
+    source = 'content'
+    target = 'content'
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+  [[module.mounts]]
+    source = '.well-known'
+    target = 'static/.well-known'
+  [[module.mounts]]
+    source = 'autodiscover'
+    target = 'static/autodiscover'
+  [[module.mounts]]
+    source = 'CNAME'
+    target = 'static/CNAME'
+  [[module.mounts]]
+    source = 'favicon.svg'
+    target = 'static/favicon.svg'
+  [[module.mounts]]
+    source = 'static/avatar.jpg'
+    target = 'assets/avatar.jpg'
+  [[module.mounts]]
+    source = 'robots.txt'
+    target = 'static/robots.txt'
+  [[module.mounts]]
+    source = 'site.webmanifest'
+    target = 'static/site.webmanifest'

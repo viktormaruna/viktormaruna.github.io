@@ -1,0 +1,12 @@
+/* TEAM */
+Viktor Maruna
+  Role: Cloud Solution Architect & Data Engineer
+  Location: Slovakia
+  LinkedIn: https://www.linkedin.com/in/viktormaruna/
+  Site: https://viktormaruna.com
+
+/* TECHNOLOGY */
+Static site generator: Hugo
+Theme: vm
+Hosting: GitHub Pages
+Comments: Giscus

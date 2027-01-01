@@ -1,0 +1,169 @@
+# Workflow for building and deploying a Hugo site to GitHub Pages
+name: Deploy Hugo site to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches:
+      - master
+
+  # Validates the build on pull requests without deploying
+  pull_request:
+    branches:
+      - master
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Least-privilege default; the deploy job elevates to what Pages needs
+permissions:
+  contents: read
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+# Default to bash
+defaults:
+  run:
+    # GitHub-hosted runners automatically enable `set -eo pipefail` for Bash shells.
+    shell: bash
+
+jobs:
+  # Build job
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed_urls: ${{ steps.changed.outputs.urls }}
+    env:
+      HUGO_VERSION: 0.174.0
+      # From hugo_${HUGO_VERSION}_checksums.txt on the release page
+      HUGO_DEB_SHA256: bb2f84d39e80e8590c23d1fa3c2c1166da0d5a4a78248d2a9f81a953fee6eb2c
+      HUGO_ENVIRONMENT: production
+      TZ: Europe/Bratislava
+    steps:
+      - name: Install Hugo CLI
+        run: |
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb
+          echo "${HUGO_DEB_SHA256}  ${{ runner.temp }}/hugo.deb" | sha256sum -c -
+          sudo dpkg -i ${{ runner.temp }}/hugo.deb
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # full history for .GitInfo / enableGitInfo
+      - name: Setup Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Cache Restore
+        id: cache-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/hugo_cache
+          key: hugo-${{ hashFiles('hugo.toml', 'content/**', 'themes/**', 'static/**') }}
+          restore-keys:
+            hugo-
+      - name: Build with Hugo
+        run: |
+          hugo \
+            --gc \
+            --minify \
+            --printPathWarnings \
+            --cacheDir "${{ runner.temp }}/hugo_cache"
+      - name: Cache Save
+        id: cache-save
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/hugo_cache
+          key: ${{ steps.cache-restore.outputs.cache-primary-key }}
+      - name: Validate generated outputs
+        run: |
+          python3 - <<'EOF'
+          import glob, json, re
+          import xml.dom.minidom as md
+          md.parse('public/feed.xml')
+          md.parse('public/sitemap.xml')
+          for page in glob.glob('public/**/*.html', recursive=True):
+              html = open(page, encoding='utf-8').read()
+              for m in re.findall(r'<script type=["\']?application/ld\+json["\']?>(.*?)</script>', html, re.S):
+                  json.loads(m)
+          print('feed.xml, sitemap.xml, JSON-LD: all valid')
+          EOF
+      - name: Check that root files are published unchanged
+        run: |
+          diff -r .well-known public/.well-known
+          diff -r autodiscover public/autodiscover
+          for f in CNAME favicon.svg robots.txt site.webmanifest; do
+            cmp "$f" "public/$f"
+          done
+      - name: Check internal links
+        run: |
+          HTMLTEST_VERSION=0.17.0
+          HTMLTEST_SHA256=775c597ee74899d6002cd2d93076f897f4ba68686bceabe2e5d72e84c57bc0fb
+          curl -sLo /tmp/htmltest.tar.gz \
+            "https://github.com/wjdp/htmltest/releases/download/v${HTMLTEST_VERSION}/htmltest_${HTMLTEST_VERSION}_linux_amd64.tar.gz"
+          echo "${HTMLTEST_SHA256}  /tmp/htmltest.tar.gz" | sha256sum -c -
+          tar -xf /tmp/htmltest.tar.gz -C /tmp
+          chmod +x /tmp/htmltest
+          /tmp/htmltest --conf .htmltest.yml
+      - name: List changed pages for IndexNow
+        id: changed
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null || exit 0
+          git diff --name-only --diff-filter=d "$BEFORE" HEAD -- content > /tmp/changed.txt
+          hugo list published > /tmp/pages.csv
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import csv, json
+          changed = set(open('/tmp/changed.txt').read().splitlines())
+          urls = [p['permalink'] for p in csv.DictReader(open('/tmp/pages.csv')) if p['path'] in changed]
+          if urls:
+              print('urls=' + json.dumps(urls))
+          EOF
+      - name: Upload artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ./public
+          include-hidden-files: true # .well-known would be dropped without this
+
+  # Deployment job
+  deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # Tells Bing and other IndexNow search engines about changed pages
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.changed_urls != ''
+    runs-on: ubuntu-latest
+    permissions: {}
+    continue-on-error: true
+    steps:
+      - name: Submit changed URLs
+        env:
+          URLS: ${{ needs.build.outputs.changed_urls }}
+          KEY: 61990dd9ec82a77549968d03f6613921 # public, must match static/<key>.txt
+        run: |
+          jq -n --argjson urls "$URLS" --arg key "$KEY" \
+            '{host: "viktormaruna.com", key: $key, urlList: $urls}' |
+            curl -sS --fail-with-body -X POST https://api.indexnow.org/indexnow \
+              -H 'Content-Type: application/json; charset=utf-8' --data @-

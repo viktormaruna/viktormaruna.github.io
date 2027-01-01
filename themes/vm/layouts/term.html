@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>Posts tagged “{{ .Title }}”</h1>
+{{ partial "post-list.html" .RegularPages }}
+<p><a href="{{ "/tags/" | relURL }}">All tags</a></p>
+{{ end }}

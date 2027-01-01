@@ -1,0 +1,64 @@
+---
+title: "About"
+seoTitle: "About Viktor Maruna – Cloud Solution Architect & Data Engineer"
+description: "Viktor Maruna is a Cloud Solution Architect & Data Engineer at Adastra: 10+ years in data platforms, Azure, Microsoft Fabric and Databricks."
+outputs: ["html", "markdown"]
+---
+
+I'm Viktor Maruna, a Cloud Solution Architect & Data Engineer at [Adastra](https://adastracorp.com/). I have worked with data platforms and cloud architecture for over 10 years.
+
+I write about data engineering, Azure and AI on the [blog](/blog/).
+
+## Expertise
+
+- **Data platforms:** Microsoft Fabric, Azure Databricks, Azure Synapse Analytics, SQL Server, Azure SQL, Cosmos DB, PostgreSQL, Hadoop (Cloudera and Hortonworks; Hive, Impala, Sqoop)
+- **Architecture:** Lakehouses, data lakes and data warehouses on Azure, including security, networking and governance
+- **Engineering:** Python, SQL, Apache Spark, Event Hubs, Data Factory, Terraform, and CI/CD with Azure DevOps and GitHub
+- **AI:** Microsoft Foundry, GitHub Copilot, Claude Code
+
+## Speaking
+
+I occasionally speak at industry events about data engineering and cloud analytics.
+
+**[Microsoft Cloud & AI Day](https://msevents.microsoft.com/event?id=137986561)** · *Bucharest, Romania · Nov 2025*
+
+Presented *"From Data to Decisions: AI-Powered Analytics in Action"* on using AI and cloud analytics to make operational decisions. Hosted by Microsoft (EMEA roadshow).
+
+**Microsoft Fabric Workshop** · *Bratislava, Slovakia · Apr 2024*
+
+Delivered *"Microsoft Fabric Roadmap, Use Cases and Hands-On Demo"* with use cases and live demos. Co-hosted by Adastra and Microsoft.
+
+## Certifications
+
+Certifications and accreditations I have earned over the years.
+
+### Microsoft
+
+- [Azure Solutions Architect Expert](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/a687bfd4af658c6e) *(May 2021 – May 2028)*
+- [Fabric Data Engineer Associate](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/e9f35b245c2476e1) *(Jan 2025 – Jan 2028)*
+- [Fabric Analytics Engineer Associate](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/e6fe858ee3615a79) *(Mar 2024 – Mar 2028)*
+- [Azure AI Engineer Associate](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/561f8f8870a95a8b) *(Nov 2020 – Nov 2027)*
+- [Azure Administrator Associate](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/b61e5316d3e64f06) *(Sep 2021 – Sep 2027)*
+- [Azure Database Administrator Associate](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/a2f411fabe6f0aa1) *(Nov 2020 – Nov 2027)*
+- [Azure Fundamentals](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/a123c86cc83ad803) *(Oct 2020)*
+- [Azure Data Fundamentals](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/bead3a055617226f) *(Oct 2020)*
+- [Azure AI Fundamentals](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/3389bdfb81f553ba) *(Nov 2020)*
+- [Security, Compliance, and Identity Fundamentals](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/9d9fc2dbeddbad86) *(Sep 2021)*
+- [Azure Data Engineer Associate](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/6518ca0d0e056fff) *(Jun 2020 – Jun 2026)*
+- [Azure IoT Developer Specialty](https://learn.microsoft.com/en-us/users/viktormaruna/credentials/b178f8b9759e11e7) *(Oct 2020 – Oct 2025)*
+
+### Databricks
+
+- [Data Engineer Associate](https://credentials.databricks.com/ba1afccb-0333-4363-997b-292ed784ab5b) *(Jan 2025 – Jan 2027)*
+- [Associate Developer for Apache Spark 3.0](https://credentials.databricks.com/d19805f1-32eb-4dc1-a34d-9d8c77776ddc) *(Aug 2023)*
+- [Azure Databricks Platform Architect](https://credentials.databricks.com/cbaa96f5-1144-4b4c-bfb9-26ecf5f17b9d) *(Dec 2025)*
+- [Platform Administrator](https://credentials.databricks.com/8c9f23d1-daa9-4701-86ba-db580cd66f80) *(Dec 2025)*
+- [Generative AI Fundamentals](https://credentials.databricks.com/4c37007c-a447-461f-8a42-ff30c89b4378) *(Jul 2023)*
+- [Databricks Fundamentals](https://credentials.databricks.com/630bfd56-59b3-4e35-a43b-95b625d39384) *(Dec 2025)*
+- [Databricks Lakehouse Fundamentals](https://credentials.databricks.com/513470a7-66e0-4a77-9a24-d1892ca083e3) *(Jan 2025)*
+
+### Amazon Web Services (AWS)
+
+- [Cloud Practitioner](https://www.credly.com/badges/8c137df1-c940-4bc1-ab7b-e9d5f7c848f2) *(Mar 2021 – Nov 2029)*
+- [Solutions Architect – Associate](https://www.credly.com/badges/5c0fcf3a-cd1b-4c59-a9d2-dbdadd861c51) *(Mar 2021 – Mar 2024)*
+- [Data Analytics – Specialty](https://www.credly.com/badges/48ed7a12-1fd1-4a53-be48-ba89452ecfe1) *(Nov 2021 – Nov 2024)*

@@ -1,0 +1,72 @@
+{{- $isPost := and .IsPage (eq .Section "blog") -}}
+{{- $title := printf "%s – %s" .Title site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = printf "%s – %s" site.Title site.Params.author.jobTitle -}}
+{{- else if eq .Kind "term" -}}
+  {{- $title = printf "Posts tagged %s – %s" .Title site.Title -}}
+{{- end -}}
+{{- with .Params.seoTitle }}{{ $title = . }}{{ end -}}
+{{- $summary := .Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 160 -}}
+{{- $description := or .Description (cond $isPost $summary "") (cond (eq .Kind "term") (printf "Blog posts tagged %s." .Title) "") site.Params.description -}}
+{{- $postImage := "" -}}
+{{- with .Params.image -}}
+  {{- $postImage = . | absURL -}}
+  {{- with $.Resources.Get . }}{{ $postImage = .Permalink }}{{ end -}}
+{{- end -}}
+{{- $image := or $postImage (site.Params.image | absURL) -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- if not hugo.IsServer }}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'{{ if $isPost }} https://giscus.app{{ end }}; style-src 'self'{{ if $isPost }} 'unsafe-inline' https://giscus.app{{ end }}; img-src 'self'{{ if $isPost }} https: data:{{ end }}; connect-src 'self'; {{ if $isPost }}frame-src https://giscus.app; {{ end }}manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+{{- end }}
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
+<meta name="author" content="{{ site.Params.author.name }}">
+<meta name="color-scheme" content="light dark">
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- else }}
+<meta name="robots" content="{{ if partial "noindex.html" . }}noindex, follow{{ else }}max-image-preview:large{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+
+<meta property="og:type" content="{{ cond $isPost "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ cond $isPost .Title $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:image" content="{{ $image }}">
+<meta name="twitter:card" content="{{ cond (ne $postImage "") "summary_large_image" "summary" }}">
+{{- if $isPost }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
+<link rel="icon" sizes="48x48" href="{{ "/favicon.ico" | relURL }}">
+<link rel="icon" type="image/svg+xml" sizes="any" href="{{ "/favicon.svg" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "/apple-touch-icon.png" | relURL }}">
+<link rel="manifest" href="{{ "/site.webmanifest" | relURL }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "/feed.xml" | absURL }}">
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
+{{- end }}
+{{- with resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
+{{- if .HasShortcode "email" }}
+{{- with resources.Get "js/email.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- end }}
+{{- if $isPost }}
+{{- with resources.Get "js/copy.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- end }}
+{{- if ne .Kind "404" }}
+{{ partial "jsonld.html" (dict "page" . "isPost" $isPost "description" $description "image" $postImage) }}
+{{- end }}

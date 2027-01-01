@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+    <nav aria-label="Main">
+      <ul>
+        {{- $page := . }}
+        {{- range site.Menus.main }}
+        {{- $current := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) (and .Page (eq .Page $page.CurrentSection) (not $page.IsHome)) }}
+        <li><a href="{{ .URL }}"{{ if $current }} aria-current="{{ if $page.IsMenuCurrent "main" . }}page{{ else }}true{{ end }}"{{ end }}>{{ .Name }}</a></li>
+        {{- end }}
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="site-footer">
+    © {{ math.Max 2027 now.Year }} {{ site.Params.author.name }} · <a href="{{ "/feed.xml" | relURL }}">RSS</a>
+  </footer>
+</body>
+</html>

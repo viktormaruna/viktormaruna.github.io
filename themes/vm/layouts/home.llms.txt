@@ -1,0 +1,30 @@
+# {{ site.Title }}
+
+> Personal website and blog of Viktor Maruna, a Cloud Solution Architect & Data Engineer at Adastra, based in Slovakia. Topics: data platforms, cloud architecture on Microsoft Azure, generative AI and large language models (LLMs).
+
+Viktor Maruna designs and builds data platforms. His areas of work:
+
+- Cloud architecture: Microsoft Azure, including security, networking and governance
+- Data engineering: data pipelines, data lakes, lakehouses, data warehouses
+- Data platforms: Microsoft Fabric, Azure Databricks, Azure Synapse Analytics
+- AI: generative AI, large language models (LLMs), Microsoft Foundry
+
+He speaks English and Slovak.
+
+## Pages
+
+{{ with site.GetPage "/about" }}- [About]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ end }}): Expertise, certifications and speaking
+{{ end }}- [Contact]({{ "/contact/" | absURL }}): Email address (the preferred way to get in touch) and social profiles
+- [Blog]({{ "/blog/" | absURL }}): All articles
+- [RSS feed]({{ "/feed.xml" | absURL }}): Full text of new articles
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/viktormaruna/): Professional profile and experience
+- [GitHub](https://github.com/viktormaruna): Open-source projects and code
+- [Twitter](https://x.com/viktormaruna)
+{{ with where site.RegularPages "Section" "blog" }}
+## Articles
+
+{{ range . }}- [{{ .Title }}]({{ with .OutputFormats.Get "markdown" }}{{ .Permalink }}{{ end }}): {{ or .Description (.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 160) }}
+{{ end }}{{ end -}}

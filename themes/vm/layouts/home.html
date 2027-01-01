@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="intro">
+  {{- with resources.Get "avatar.jpg" }}
+  <img src="{{ (.Resize "88x webp q85").RelPermalink }}" srcset="{{ (.Resize "176x webp q85").RelPermalink }} 2x" alt="Viktor Maruna" width="88" height="88">
+  {{- end }}
+  <h1>{{ .Title }}</h1>
+</div>
+{{ .Content }}
+<h2>Latest posts</h2>
+{{ $posts := where site.RegularPages "Section" "blog" }}
+{{ partial "post-list.html" (first 5 $posts) }}
+{{ if gt (len $posts) 5 }}<p><a href="{{ "/blog/" | relURL }}">All posts</a></p>{{ end }}
+{{ end }}
