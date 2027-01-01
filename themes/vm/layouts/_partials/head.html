@@ -51,6 +51,11 @@
 <link rel="apple-touch-icon" href="{{ "/apple-touch-icon.png" | relURL }}">
 <link rel="manifest" href="{{ "/site.webmanifest" | relURL }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "/feed.xml" | absURL }}">
+{{- if .IsHome }}
+{{- range site.Params.author.sameAs }}
+<link rel="me" href="{{ . }}">
+{{- end }}
+{{- end }}
 {{- with .OutputFormats.Get "markdown" }}
 <link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
 {{- end }}

@@ -40,7 +40,7 @@ The "updated" date comes from the last git commit; set `lastmod` in the front ma
 
 - `content/`: home page, about, contact and `blog/`
 - `themes/vm/`: the theme (templates, one stylesheet, one small script)
-- `static/`: avatar, icons, `humans.txt` and the IndexNow key file
+- `static/`: avatar, icons, `viktor.vcf` (vCard, contains a copy of the avatar), `humans.txt` and the IndexNow key file
 - `.well-known/`, `CNAME`, `favicon.svg`, `robots.txt`, `site.webmanifest`:
   kept in the repo root and published at the same paths through `module.mounts` in `hugo.toml`
 
