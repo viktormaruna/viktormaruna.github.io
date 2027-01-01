@@ -41,11 +41,14 @@ The "updated" date comes from the last git commit; set `lastmod` in the front ma
 - `content/`: home page, about, contact and `blog/`
 - `themes/vm/`: the theme (templates, one stylesheet, one small script)
 - `static/`: avatar, icons, `humans.txt` and the IndexNow key file
-- `.well-known/`, `autodiscover/`, `CNAME`, `favicon.svg`, `robots.txt`, `site.webmanifest`:
+- `.well-known/`, `CNAME`, `favicon.svg`, `robots.txt`, `site.webmanifest`:
   kept in the repo root and published at the same paths through `module.mounts` in `hugo.toml`
 
-`.well-known/` holds the Nostr, Bluesky (AT Protocol), `security.txt` and OpenPGP key files, so its paths and content must not change by accident.
+`.well-known/` holds the Nostr, Bluesky (AT Protocol), `security.txt`, mail autoconfig and OpenPGP key files, so its paths and content must not change by accident.
 CI compares these files with the build output before each deploy.
+
+`.well-known/autoconfig/mail/config-v1.1.xml` holds the mailbox.org server settings for Thunderbird and other clients
+that read the same format. Outlook does not use it: the DNS record `_autodiscover._tcp` (SRV) sends it to mailbox.org.
 
 `.well-known/openpgpkey/` is a Web Key Directory: mail clients find the public key for `mail@viktormaruna.com` there.
 The file in `hu/` is the binary key, named after a hash of the part before the `@`. Replace it whenever the key changes

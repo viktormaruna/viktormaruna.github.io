@@ -79,9 +79,6 @@ capitalizeListTitles = false # show tags as written
     source = '.well-known'
     target = 'static/.well-known'
   [[module.mounts]]
-    source = 'autodiscover'
-    target = 'static/autodiscover'
-  [[module.mounts]]
     source = 'CNAME'
     target = 'static/CNAME'
   [[module.mounts]]

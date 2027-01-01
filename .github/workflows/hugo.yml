@@ -97,7 +97,6 @@ jobs:
       - name: Check that root files are published unchanged
         run: |
           diff -r .well-known public/.well-known
-          diff -r autodiscover public/autodiscover
           for f in CNAME favicon.svg robots.txt site.webmanifest; do
             cmp "$f" "public/$f"
           done
